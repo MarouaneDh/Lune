@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #FAF7F2;
+  --cream-deep: #F2EDE3;
+  --ink: #1C1813;
+  --ink-soft: #4A4137;
+  --terracotta: #C97B5E;
+  --sage: #A8B097;
+}
+
+html, body {
+  background: var(--cream);
+  color: var(--ink);
+  font-feature-settings: "ss01", "ss02", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Editorial selection */
+::selection {
+  background: #C97B5E;
+  color: #FAF7F2;
+}
+
+/* Subtle film grain — fixed, pointer-events-none, only on overlay */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 60s linear infinite; }
+
+/* Soft blink */
+@keyframes soft-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.animate-soft-blink { animation: soft-blink 1.8s ease-in-out infinite; }
+
+/* Hairline */
+.hairline { border-color: rgba(28, 24, 19, 0.12); }
+
+/* Display refinement */
+.display-tight {
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+/* Body text rhythm */
+.prose-editorial p {
+  max-width: 62ch;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  font-size: 1.0625rem;
+}
+.prose-editorial p + p { margin-top: 1.15em; }
+
+/* Hide scrollbar but allow scroll */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Reduce motion respect */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee, .animate-soft-blink { animation: none; }
+}
